@@ -181,7 +181,12 @@ export function bankMatchFor(statement: Statement, review: StatementReview): Ban
 
 const differenceLine = (minor: number) => formatAmount(minor, 2);
 
-/** The one attention predicate behind every count, pill and dot. "Matches bank" never is. */
+/**
+ * The one attention predicate behind every count, pill and dot. "Matches bank" never is.
+ * Klingele fork: statements are reconciled in Actual, so Bench's own review outcomes
+ * (to review, changed since review, difference) never raise attention; the badge and the
+ * Review button on the Statements tab still show them.
+ */
 export function needsAttention(match: BankMatch, status: PaymentStatus) {
-  return match.attention || status.overdue;
+  return match.key === "not-entered" || status.overdue;
 }
